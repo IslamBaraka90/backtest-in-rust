@@ -11,6 +11,7 @@ pub mod prices;
 pub mod report;
 pub mod score;
 pub mod search;
+pub mod server;
 pub mod signal;
 pub mod universe;
 pub mod walk;

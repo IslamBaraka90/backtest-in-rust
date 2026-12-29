@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Backtest in Rust • The Fintech Builder</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 38 38" aria-hidden="true">
+            <path
+              fill="#83efd3"
+              d="M0 6h38l-6 8H6zm7 11h23l-6 8H13zm7 11h10l-5 8z"
+            /></svg
+          >The Fintech Builder
+        </div>
+        <nav aria-label="Workbench">
+          <a href="#replay">Replay</a><a href="#roster">Roster</a>
+          <a href="#checks">Validation</a><a href="#holdout">Holdout</a
+          ><a href="#desk">Order desk</a><a href="#book">Two prices</a>
+        </nav>
+        <span class="status"><i></i> Rust</span>
+      </header>
+      <p id="error" role="alert" hidden></p>
+      <main id="main" aria-busy="true"></main>
+      <footer>
+        <span
+          >Educational simulation only. No investment advice or live
+          orders.</span
+        >
+        <a
+          href="https://github.com/IslamBaraka90/backtest-in-rust"
+          target="_blank"
+          rel="noopener"
+          >Source on GitHub ↗</a
+        >
+      </footer>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

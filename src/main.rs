@@ -290,9 +290,10 @@ fn run() -> Result<()> {
             yahoo::write_json(&path, &data)?;
             println!("Saved {path}   •   200 practice sessions");
         }
+        "serve" => server::serve()?,
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal | coins | report"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal | coins | report | serve"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
