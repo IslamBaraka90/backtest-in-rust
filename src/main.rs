@@ -175,9 +175,30 @@ fn run() -> Result<()> {
                 );
             }
         }
+        "walk" => {
+            let f = feed()?;
+            for (name, m) in [
+                ("rolling", windows::Mode::Rolling),
+                ("expanding", windows::Mode::Expanding),
+            ] {
+                let w = walk::walk(&f.bars[..200], m)?;
+                let winners = w
+                    .fits
+                    .iter()
+                    .map(|r| r.winner.to_string())
+                    .collect::<Vec<_>>();
+                println!(
+                    "{name}   {} blocks   {} mornings\nSettings   {}\nEnding     {}",
+                    w.fits.len(),
+                    w.ledger.len(),
+                    winners.join("  "),
+                    usd(score::score(&w.ledger)?.ending)
+                );
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
