@@ -196,9 +196,26 @@ fn run() -> Result<()> {
                 );
             }
         }
+        "folds" => {
+            let f = feed()?;
+            let rows = folds::cards(&f.bars[..200]);
+            println!("         Test  Train  Purge  Gap  Leaks");
+            for i in 0..4 {
+                let x = folds::split(&rows, &[i], 1)?;
+                println!(
+                    "Fold {}    {:2}    {:3}     {}     {}    {}",
+                    i + 1,
+                    x.test.len(),
+                    x.training.len(),
+                    x.purged,
+                    x.embargoed,
+                    x.leaked
+                );
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
