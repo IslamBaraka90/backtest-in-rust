@@ -13,11 +13,11 @@ The JSON is a teaching reconstruction. It cannot establish which corrections an 
 
 ## Prices and permissions
 
-The [yfinance project](https://github.com/ranaroussi/yfinance) is independent of Yahoo. This exercise is for education and personal research. Check the terms for your data and use case. Never redistribute the cache. For a deployed service, budget for professional licensed data with delisted instruments, historical corrections and corporate actions.
+The [Rust adapter](../src/yahoo.rs) reads Yahoo Finance’s unofficial chart feed directly. It has no affiliation with Yahoo. This exercise is for education and personal research. Check the terms for your data and use case. Never redistribute the cache. For a deployed service, budget for professional licensed data with delisted instruments, historical corrections and corporate actions.
 
 [2024 US market holiday calendar](https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx)
 
-`python fetch.py MSFT` requests one symbol. If your access allows it, `python collect.py 2024-01-02` requests the list for that date one symbol at a time. `python collect.py year` requests all 33 codes. Failed requests leave existing cache files untouched. Run `python coverage.py 2024-01-02` to list gaps in the local files. Always check the file’s fetchedAt field. Missing data does not prove delisting.
+`cargo run -- fetch MSFT` requests one symbol. If your access allows it, `cargo run -- collect 2024-01-02` requests the list for that date one symbol at a time. `cargo run -- collect year` requests all 33 codes. Failed requests leave existing cache files untouched. Run `cargo run -- coverage 2024-01-02` to count gaps in the local files. Always check the file’s fetchedAt field. Missing data does not prove delisting.
 
 The exercise reads daily open, high, low, close and volume from the provider. It keeps today's historical copy separate from the synthetic practice path. It does not mix adjusted close with other fields. Vendor histories may be restated or split adjusted. We stop an individual replay on a reported in-year split and explicitly exclude cash distributions. This is a price-only illustration. The practice generator borrows the number 33386 from Part 2 as a seed. It creates a new series of daily candles.
 

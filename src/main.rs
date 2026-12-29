@@ -67,6 +67,12 @@ fn run() -> Result<()> {
                 f.bars[251].day
             );
         }
+        "collect" => {
+            let day = args
+                .get(1)
+                .ok_or("Specify a 2024 date or year to request all 33 codes")?;
+            universe::collect(day)?;
+        }
         "companies" | "coverage" => {
             let day = args.get(1).map_or("2024-01-02", String::as_str);
             let stocks = universe::members(day)?;
@@ -164,12 +170,12 @@ fn run() -> Result<()> {
                 ("rolling", windows::Mode::Rolling),
                 ("expanding", windows::Mode::Expanding),
             ] {
-                let start = windows::training_start(80, mode);
-                let ranked = windows::rank(&f.bars[..80], mode)?;
+                let start = windows::training_start(100, mode);
+                let ranked = windows::rank(&f.bars[..100], mode)?;
                 println!(
                     "{label}   {} .. {}\nWinner    SMA {}   {}",
                     f.bars[start].day,
-                    f.bars[79].day,
+                    f.bars[99].day,
                     ranked[0].window,
                     usd(ranked[0].ending)
                 );
@@ -291,9 +297,15 @@ fn run() -> Result<()> {
             println!("Saved {path}   •   200 practice sessions");
         }
         "serve" => server::serve()?,
+        "verify" => {
+            let (past, walk, last) = verify::verify()?;
+            println!(
+                "Part 3 Node.js  =  Part 4 Python  =  Part 5 Rust\nOK   Original receipt\nOK   {past} practice candles\nOK   {walk} walk-forward rows\nOK   {last} final sessions and baseline\nAll cash and fees match to the cent."
+            );
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal | coins | report | serve"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | collect DAY | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal | coins | report | serve | verify"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }

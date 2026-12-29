@@ -53,6 +53,30 @@ pub fn coverage(day: &str) -> Result<Value> {
     }
     Ok(json!({"day":day,"roster":roster,"changes":compare(day)?,"missing":missing}))
 }
+/// Optional requests, one at a time. Check your data permissions before use.
+pub fn collect(day: &str) -> Result<()> {
+    let members: Vec<Member> = if day == "year" {
+        serde_json::from_str(include_str!("../data/dow-2024.json"))?
+    } else {
+        members(day)?
+    };
+    let mut missing = vec![];
+    for (i, stock) in members.into_iter().enumerate() {
+        if i > 0 {
+            std::thread::sleep(std::time::Duration::from_secs(5));
+        }
+        println!("Requesting {}", stock.code);
+        if let Err(err) = crate::yahoo::download(&stock.code) {
+            eprintln!("Unavailable {}: {err}", stock.code);
+            missing.push(stock.code);
+        }
+    }
+    if !missing.is_empty() {
+        return Err(format!("Check cache dates for {}", missing.join(", ")).into());
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

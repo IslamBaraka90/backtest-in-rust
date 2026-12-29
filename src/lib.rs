@@ -14,6 +14,7 @@ pub mod search;
 pub mod server;
 pub mod signal;
 pub mod universe;
+pub mod verify;
 pub mod walk;
 pub mod windows;
 pub mod yahoo;
