@@ -55,9 +55,20 @@ fn run() -> Result<()> {
                 f.symbol
             );
         }
+        "prices" => {
+            let f = prices::prices(args.get(1).map_or("DEMO", String::as_str))?;
+            println!(
+                "{} • {} • {} sessions from {} to {}",
+                f.symbol,
+                f.source,
+                f.bars.len(),
+                f.bars[0].day,
+                f.bars[251].day
+            );
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT]"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
