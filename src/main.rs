@@ -44,9 +44,20 @@ fn run() -> Result<()> {
                 usd(r.cash_left)
             );
         }
+        "fetch" => {
+            let f = yahoo::download(args.get(1).ok_or("Try fetch MSFT")?)?;
+            println!(
+                "{}  •  {} daily sessions  •  USD\n{} dividend events  •  {} splits\nSaved to cache/{}.json",
+                f.symbol,
+                f.bars.len(),
+                f.dividends,
+                f.splits,
+                f.symbol
+            );
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000]"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
