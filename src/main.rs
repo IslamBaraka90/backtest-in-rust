@@ -91,9 +91,20 @@ fn run() -> Result<()> {
                 println!("{} missing prices", c["missing"].as_array().unwrap().len());
             }
         }
+        "clock" => {
+            use available::*;
+            println!(
+                "Filing     {FILING}\nBy close   {}\nNext open  {}",
+                can_use(FILING, CLOSE)?,
+                can_use(FILING, NEXT_OPEN)?
+            );
+            for d in ["2024-05-01", "2024-05-31", "2024-06-30"] {
+                println!("{d} GDP  {}%", gdp_at(&format!("{d}T16:00:00Z"))?.unwrap());
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
