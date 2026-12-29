@@ -1,3 +1,4 @@
+pub mod book;
 pub mod fill;
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 pub fn usd(cents: i64) -> String {

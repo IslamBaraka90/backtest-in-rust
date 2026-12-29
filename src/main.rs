@@ -21,8 +21,32 @@ fn run() -> Result<()> {
             );
         }
 
+        "book" => {
+            let r = book::book(num(&args, "--limit", 1000)?, num(&args, "--cash", 100000)?);
+            println!(
+                "Limit      {}\nWallet     {}",
+                usd(r.limit.into()),
+                usd(r.cash)
+            );
+            for (n, p) in r.proposed {
+                println!("Plan       {n} at {}", usd(p.into()));
+            }
+            println!("Bill       {}", usd(r.bill));
+            if r.short > 0 {
+                println!("Rejected   Short by {}", usd(r.short));
+            }
+            println!(
+                "Filled     {}\nCancelled  {}\nFee        {}\nPaid       {}\nCash left  {}",
+                r.filled,
+                r.cancelled,
+                usd(r.charged),
+                usd(r.paid),
+                usd(r.cash_left)
+            );
+        }
+
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25]"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000]"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
