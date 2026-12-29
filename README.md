@@ -4,6 +4,8 @@
 
 You have $1,000 and want 100 shares at $10. Another buyer is ahead of you. If you raise your limit by two cents, can you end up with **fewer** shares? Try it before you scroll.
 
+[Follow the movie chapter by chapter](GUIDE.md) for commands, checkpoints and small exercises, including what changes between the early snapshots and the final project.
+
 ### Run the whole project
 
 Install [Git](https://git-scm.com/downloads) and a current stable [Rust toolchain](https://rustup.rs/). Tested with Rust 1.100.1. Cargo downloads the pinned dependencies on the first build. Use a native build toolchain for your operating system. On Windows, follow rustup’s C++ build tools prompt if shown.
@@ -81,7 +83,7 @@ cargo run -- verify
 
 The first 200 sessions include 60 warm-up and training sessions. The next 140 mornings compare four fixed settings and two refitting methods. We commit to choosing from the four fixed settings for the final test. The rolling account finishes practice at $999.88. The strongest fixed rule earns $5.29 in practice. In 442 of 999 centered resamples, the best of the six entries matches or beats that gain. That gives little reason for confidence.
 
-The lock records the 10-day setting, costs and practice fingerprint under reports/. Reveal checks it again before starting a fresh $1,000 account for 52 mornings. The locked rule ends at $997.10 after eight fees. Holding ends at $997.99. Idle cash stays at $1,000. Rerunning a known test does not make it fresh. The lock is a learning aid, not tamper protection.
+The lock records the 10-day setting, costs and practice fingerprint under reports/. Reveal checks it again before starting a fresh $1,000 account for 52 mornings. The locked rule ends at $997.10 after eight fees. Holding ends at $997.99. Idle cash stays at $1,000. Rerunning a known test does not make it fresh. Anyone with access to the files can change the lock. It is a learning aid.
 
 The [fixtures](reference) contain only invented data from [Part 3](https://github.com/IslamBaraka90/backtest-in-node/tree/c63f86c708ad9ffb585c321dfe36bb80b84f45ce) and [Part 4](https://github.com/IslamBaraka90/backtest-in-python/tree/94b67a54ed4bb375f6de53963981190c7a3af3d7). The verifier compares both complete reports, including each order, account row, search output and baseline. Cents must be exact. Noninteger values allow 1e-10 absolute rounding error. The two-level order is new in Rust and has its own boundary tests.
 
