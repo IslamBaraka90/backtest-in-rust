@@ -139,9 +139,28 @@ fn run() -> Result<()> {
                 );
             }
         }
+        "score" => {
+            let f = feed()?;
+            let bars = &f.bars[..200];
+            let orders = signal::plans(bars, 5)?;
+            let active = account::replay(&bars[60..], &orders[60..], fill::COSTS)?;
+            let passive = score::hold(&bars[60..], &bars[59].day)?;
+            println!("Price only  •  140 sessions");
+            for (name, l) in [("SMA 5", active), ("Hold ", passive)] {
+                let s = score::score(&l)?;
+                println!(
+                    "{name}   {}   {} fills   {} fees   {:.2}% drawdown",
+                    usd(s.ending),
+                    s.trades,
+                    usd(s.fees),
+                    s.maximum_drawdown * 100.
+                );
+            }
+            println!("Cash    {}", usd(account::INITIAL_CASH));
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
