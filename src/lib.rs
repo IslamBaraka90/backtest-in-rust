@@ -2,6 +2,7 @@ pub mod available;
 pub mod book;
 pub mod fill;
 pub mod prices;
+pub mod signal;
 pub mod universe;
 pub mod yahoo;
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;

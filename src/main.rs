@@ -8,6 +8,7 @@ fn num(args: &[String], flag: &str, fallback: u32) -> Result<u32> {
 fn run() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let command = args.first().map(String::as_str).unwrap_or("help");
+    let feed = || prices::prices(args.get(1).map_or("DEMO", String::as_str));
     match command {
         "receipt" => {
             let r = fill::receipt(num(&args, "--available", 40)?, num(&args, "--ahead", 0)?);
@@ -102,9 +103,27 @@ fn run() -> Result<()> {
                 println!("{d} GDP  {}%", gdp_at(&format!("{d}T16:00:00Z"))?.unwrap());
             }
         }
+        "signal" => {
+            let f = feed()?;
+            let bars = &f.bars[..8];
+            let orders = signal::plans(bars, 5)?;
+            println!("Morning       Decision    Target     Open");
+            for (b, plan) in bars.iter().zip(orders) {
+                let date = plan.as_ref().map_or("—", |p| p.decided.as_str());
+                let target = plan
+                    .as_ref()
+                    .and_then(|p| p.target)
+                    .map_or("—".into(), |t| t.to_string());
+                println!(
+                    "{}    {date:10}    {target}    {}",
+                    b.day,
+                    usd(prices::cents(b.open))
+                );
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
