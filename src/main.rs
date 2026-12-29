@@ -121,9 +121,27 @@ fn run() -> Result<()> {
                 );
             }
         }
+        "account" => {
+            let f = feed()?;
+            let bars = &f.bars[..200];
+            let orders = signal::plans(bars, 5)?;
+            let rows = account::replay(bars, &orders, fill::COSTS)?;
+            println!("Day           Fill       Cash     Shares   Equity");
+            for r in &rows[4..10] {
+                let at = r.trade.as_ref().map_or("—".into(), |t| usd(t.price));
+                println!(
+                    "{}   {:8}   {:8}    {}    {}",
+                    r.day,
+                    at,
+                    usd(r.cash),
+                    r.shares,
+                    usd(r.equity)
+                );
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
