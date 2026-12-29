@@ -66,9 +66,34 @@ fn run() -> Result<()> {
                 f.bars[251].day
             );
         }
+        "companies" | "coverage" => {
+            let day = args.get(1).map_or("2024-01-02", String::as_str);
+            let stocks = universe::members(day)?;
+            println!("{} members on {day}", stocks.len());
+            if command == "companies" {
+                for group in stocks.chunks(6) {
+                    println!(
+                        "{}",
+                        group
+                            .iter()
+                            .map(|s| format!("{:5}", s.code))
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                    );
+                }
+                let changes = universe::compare(day)?;
+                println!(
+                    "Omitted   {}\nToo early {}",
+                    changes["omitted"], changes["premature"]
+                );
+            } else {
+                let c = universe::coverage(day)?;
+                println!("{} missing prices", c["missing"].as_array().unwrap().len());
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT]"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
