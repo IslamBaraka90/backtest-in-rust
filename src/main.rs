@@ -275,9 +275,17 @@ fn run() -> Result<()> {
                 yahoo::write_json(&format!("reports/{}-final.json", f.symbol), &result)?;
             }
         }
+        "coins" => {
+            let (_, window, leaked, walk) = coins::coin_replay(33386);
+            let [loss, flat, gain] = coins::futures(33386);
+            println!(
+                "Path 33386    hindsight SMA {window}\nHindsight     {leaked:.2}\nWalk          {walk:.2}\nReversals     {} of 65536\n\n512 endings   {loss} losses   {flat} flat   {gain} gains",
+                coins::count_reversals()
+            );
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal | coins"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
