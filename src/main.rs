@@ -232,9 +232,25 @@ fn run() -> Result<()> {
                 println!("{method:12} {}", letters.join("  "));
             }
         }
+        "search" => {
+            let f = feed()?;
+            let result = search::reality(&search::contest(&f.bars[..200])?)?;
+            for e in result["trials"].as_array().unwrap() {
+                println!(
+                    "{:10} {:>7}   p = {:.3}",
+                    e["name"].as_str().unwrap(),
+                    usd(e["cents"].as_i64().unwrap()),
+                    e["p"].as_f64().unwrap()
+                );
+            }
+            println!(
+                "Search    {} of {}   p = {}",
+                result["wins"], result["draws"], result["searchP"]
+            );
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }

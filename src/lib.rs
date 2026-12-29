@@ -7,6 +7,7 @@ pub mod fill;
 pub mod folds;
 pub mod prices;
 pub mod score;
+pub mod search;
 pub mod signal;
 pub mod universe;
 pub mod walk;
