@@ -220,9 +220,21 @@ fn run() -> Result<()> {
                 println!("Path {}   {} of {} correct", i + 1, r.correct, r.size);
             }
         }
+        "shortlist" => {
+            let r = adjust::adjust(&[0.003, 0.021, 0.026, 0.044, 0.17], 0.05)?;
+            for method in ["Bonferroni", "Holm", "BH", "BY"] {
+                let letters = r[method]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|n| ((b'A' + n.as_u64().unwrap() as u8) as char).to_string())
+                    .collect::<Vec<_>>();
+                println!("{method:12} {}", letters.join("  "));
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
