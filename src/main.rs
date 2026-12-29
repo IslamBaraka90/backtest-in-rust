@@ -158,9 +158,26 @@ fn run() -> Result<()> {
             }
             println!("Cash    {}", usd(account::INITIAL_CASH));
         }
+        "windows" => {
+            let f = feed()?;
+            for (label, mode) in [
+                ("rolling", windows::Mode::Rolling),
+                ("expanding", windows::Mode::Expanding),
+            ] {
+                let start = windows::training_start(80, mode);
+                let ranked = windows::rank(&f.bars[..80], mode)?;
+                println!(
+                    "{label}   {} .. {}\nWinner    SMA {}   {}",
+                    f.bars[start].day,
+                    f.bars[79].day,
+                    ranked[0].window,
+                    usd(ranked[0].ending)
+                );
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
