@@ -8,6 +8,7 @@ pub mod fill;
 pub mod folds;
 pub mod lock;
 pub mod prices;
+pub mod report;
 pub mod score;
 pub mod search;
 pub mod signal;

@@ -283,9 +283,16 @@ fn run() -> Result<()> {
                 coins::count_reversals()
             );
         }
+        "report" => {
+            let symbol = args.get(1).map_or("DEMO", String::as_str);
+            let data = report::report(symbol, None)?;
+            let path = format!("reports/{symbol}-practice.json");
+            yahoo::write_json(&path, &data)?;
+            println!("Saved {path}   •   200 practice sessions");
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal | coins"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal | coins | report"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }
