@@ -248,9 +248,36 @@ fn run() -> Result<()> {
                 result["wins"], result["draws"], result["searchP"]
             );
         }
+        "lock" | "reveal" => {
+            let f = feed()?;
+            let path = format!("reports/{}-plan.json", f.symbol);
+            if command == "lock" {
+                let plan = lock::lock(&f.symbol, &f.bars[..200])?;
+                yahoo::write_json(&path, &plan)?;
+                println!(
+                    "Locked     SMA {}\nThrough    {}\nSaved      {path}",
+                    plan["window"],
+                    plan["through"].as_str().unwrap()
+                );
+            } else {
+                let plan = std::fs::read(&path).map_err(|_| "Run lock for this symbol first")?;
+                let result = lock::reveal(&f, &serde_json::from_slice(&plan)?)?;
+                println!("52 fresh sessions   •   price only");
+                for (title, key) in [("Rule", "stats"), ("Hold", "hold")] {
+                    let s = &result[key];
+                    println!(
+                        "{title}   {}   {} fills   {} fees",
+                        usd(s["ending"].as_i64().unwrap()),
+                        s["trades"],
+                        usd(s["fees"].as_i64().unwrap())
+                    );
+                }
+                yahoo::write_json(&format!("reports/{}-final.json", f.symbol), &result)?;
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs | shortlist | search | lock | reveal"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }

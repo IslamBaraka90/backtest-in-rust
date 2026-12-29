@@ -5,6 +5,7 @@ pub mod book;
 pub mod combinations;
 pub mod fill;
 pub mod folds;
+pub mod lock;
 pub mod prices;
 pub mod score;
 pub mod search;
