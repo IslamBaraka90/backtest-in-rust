@@ -213,9 +213,16 @@ fn run() -> Result<()> {
                 );
             }
         }
+        "pairs" => {
+            let f = feed()?;
+            let rows = folds::cards(&f.bars[..200]);
+            for (i, r) in combinations::combinations(&rows)?.iter().enumerate() {
+                println!("Path {}   {} of {} correct", i + 1, r.correct, r.size);
+            }
+        }
 
         "help" | "-h" | "--help" => println!(
-            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds"
+            "Backtest in Rust • educational simulation\ncargo run -- receipt [--available 40 --ahead 25] | book [--limit 1002 --cash 100000] | fetch MSFT | prices [DEMO|MSFT] | companies DAY | coverage DAY | clock | signal | account | score | windows | walk | folds | pairs"
         ),
         _ => return Err("Unknown command. Run cargo run -- help".into()),
     }

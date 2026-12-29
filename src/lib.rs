@@ -1,6 +1,7 @@
 pub mod account;
 pub mod available;
 pub mod book;
+pub mod combinations;
 pub mod fill;
 pub mod folds;
 pub mod prices;
